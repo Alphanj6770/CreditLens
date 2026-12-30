@@ -6,6 +6,7 @@ image, prompt and model revision, and treated as an untrusted observation.
 import hashlib
 import io
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -66,11 +67,12 @@ class Reader:
         import torch
         from transformers import (AutoProcessor, BitsAndBytesConfig,
                                   Qwen2_5_VLForConditionalGeneration)
+        path = os.environ.get("CREDITLENS_VLM_PATH", MODEL)     # optional local copy
         q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                bnb_4bit_compute_dtype=torch.float16)
         self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            MODEL, quantization_config=q, device_map={"": 0}, dtype=torch.float16)
-        self.proc = AutoProcessor.from_pretrained(MODEL)
+            path, quantization_config=q, device_map={"": 0}, dtype=torch.float16)
+        self.proc = AutoProcessor.from_pretrained(path)
 
     def ask(self, img, prompt, max_new=220) -> dict:
         buf = io.BytesIO()

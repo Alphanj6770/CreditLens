@@ -1,0 +1,191 @@
+{
+ "name": "different_day",
+ "source": {
+  "id": "O17",
+  "merchant": "Asha Stationery",
+  "day": "2026-11-14",
+  "reference": "004217",
+  "total": 118000,
+  "tax": 18000,
+  "currency": "INR"
+ },
+ "observations": {
+  "merchant": {
+   "id": "obs-merchant",
+   "field": "merchant",
+   "raw": "Asha Stationery",
+   "box": [
+    40.5,
+    59.5,
+    169.0,
+    75.5
+   ],
+   "conf": 96.282112,
+   "method": "ocr",
+   "candidates": [],
+   "parent": null
+  },
+  "day": {
+   "id": "obs-day",
+   "field": "day",
+   "raw": "2026-11-15",
+   "box": [
+    264.0,
+    112.0,
+    319.5,
+    120.5
+   ],
+   "conf": 96.750984,
+   "method": "ocr",
+   "candidates": [],
+   "parent": null
+  },
+  "reference": {
+   "id": "obs-reference",
+   "field": "reference",
+   "raw": "004217",
+   "box": [
+    283.5,
+    142.0,
+    319.5,
+    150.5
+   ],
+   "conf": 96.502983,
+   "method": "ocr",
+   "candidates": [],
+   "parent": null
+  },
+  "total": {
+   "id": "obs-total",
+   "field": "total",
+   "raw": "1180.00",
+   "box": [
+    270.5,
+    320.0,
+    319.5,
+    330.5
+   ],
+   "conf": 96.779465,
+   "method": "ocr",
+   "candidates": [],
+   "parent": null
+  },
+  "tax": {
+   "id": "obs-tax",
+   "field": "tax",
+   "raw": "180.00",
+   "box": [
+    287.5,
+    272.0,
+    319.5,
+    280.5
+   ],
+   "conf": 96.813805,
+   "method": "ocr",
+   "candidates": [],
+   "parent": null
+  },
+  "base": {
+   "id": "obs-base",
+   "field": "base",
+   "raw": "1000.00",
+   "box": [
+    281.5,
+    212.0,
+    319.5,
+    220.5
+   ],
+   "conf": 96.597641,
+   "method": "ocr",
+   "candidates": [],
+   "parent": null
+  }
+ },
+ "evaluation": {
+  "route": "REVIEW",
+  "presence": 100.0,
+  "verified": 85.0,
+  "residual_paise": 0,
+  "equation": {
+   "total": {
+    "sign": 1,
+    "value": 118000
+   },
+   "base": {
+    "sign": -1,
+    "value": 100000
+   },
+   "tax": {
+    "sign": -1,
+    "value": 18000
+   }
+  },
+  "checks": [
+   {
+    "field": "merchant",
+    "state": "match",
+    "weight": 15,
+    "value": "asha stationery",
+    "expected": "Asha Stationery",
+    "critical": false,
+    "problem": null
+   },
+   {
+    "field": "day",
+    "state": "conflict",
+    "weight": 15,
+    "value": "2026-11-15",
+    "expected": "2026-11-14",
+    "critical": false,
+    "problem": null
+   },
+   {
+    "field": "reference",
+    "state": "match",
+    "weight": 30,
+    "value": "004217",
+    "expected": "004217",
+    "critical": true,
+    "problem": null
+   },
+   {
+    "field": "total",
+    "state": "match",
+    "weight": 30,
+    "value": 118000,
+    "expected": 118000,
+    "critical": true,
+    "problem": null
+   },
+   {
+    "field": "tax",
+    "state": "match",
+    "weight": 10,
+    "value": 18000,
+    "expected": 18000,
+    "critical": false,
+    "problem": null
+   }
+  ],
+  "blockers": [
+   {
+    "code": "CONFLICT",
+    "field": "day",
+    "message": "day on the document disagrees with the order record"
+   },
+   {
+    "code": "BELOW_THRESHOLD",
+    "field": null,
+    "message": "verified support 85 is below 90"
+   }
+  ],
+  "excluded": {},
+  "policy_id": "base-tax/v1",
+  "policy_hash": "31bb7bed80c7259c",
+  "parser": "parse-1"
+ },
+ "page_size": [
+  360,
+  420
+ ]
+}

@@ -1,0 +1,495 @@
+{
+ "native": {
+  "route": "REVIEW",
+  "issues": [
+   {
+    "code": "UNREADABLE_CELL",
+    "where": "row 2 debit",
+    "raw": "35?0"
+   }
+  ],
+  "ledger": [
+   {
+    "label": "Opening",
+    "credit": 0,
+    "debit": 0,
+    "balance": 1000000,
+    "residual": null
+   },
+   {
+    "label": "Sale",
+    "credit": 1200000,
+    "debit": 0,
+    "balance": 2200000,
+    "residual": 0
+   },
+   {
+    "label": "Rent",
+    "credit": 0,
+    "debit": null,
+    "balance": 1850000,
+    "residual": null
+   },
+   {
+    "label": "Transfer to investigate",
+    "credit": 800000,
+    "debit": 0,
+    "balance": 2650000,
+    "residual": 0
+   },
+   {
+    "label": "Fee",
+    "credit": 0,
+    "debit": 50000,
+    "balance": 2600000,
+    "residual": 0
+   }
+  ],
+  "total_credits": null,
+  "net_movement": null,
+  "independent_source": false,
+  "extraction": {
+   "rows": [
+    {
+     "label": {
+      "raw": "Opening",
+      "box": [
+       40.0,
+       98.18,
+       81.58,
+       113.29
+      ],
+      "conf": 100.0
+     },
+     "credit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "debit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "balance": {
+      "raw": "10000.00",
+      "box": [
+       478.13,
+       98.18,
+       524.0,
+       113.29
+      ],
+      "conf": 100.0
+     }
+    },
+    {
+     "label": {
+      "raw": "Sale",
+      "box": [
+       40.0,
+       132.18,
+       62.01,
+       147.29
+      ],
+      "conf": 100.0
+     },
+     "credit": {
+      "raw": "12000.00",
+      "box": [
+       278.13,
+       132.18,
+       324.0,
+       147.29
+      ],
+      "conf": 100.0
+     },
+     "debit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "balance": {
+      "raw": "22000.00",
+      "box": [
+       478.13,
+       132.18,
+       524.0,
+       147.29
+      ],
+      "conf": 100.0
+     }
+    },
+    {
+     "label": {
+      "raw": "Rent",
+      "box": [
+       40.0,
+       166.18,
+       63.23,
+       181.29
+      ],
+      "conf": 100.0
+     },
+     "credit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "debit": {
+      "raw": "35?0",
+      "box": [
+       399.54,
+       166.18,
+       424.0,
+       181.29
+      ],
+      "conf": 100.0
+     },
+     "balance": {
+      "raw": "18500.00",
+      "box": [
+       478.13,
+       166.18,
+       524.0,
+       181.29
+      ],
+      "conf": 100.0
+     }
+    },
+    {
+     "label": {
+      "raw": "Transfer to investigate",
+      "box": [
+       40.0,
+       200.18,
+       148.82,
+       215.29
+      ],
+      "conf": 100.0
+     },
+     "credit": {
+      "raw": "8000.00",
+      "box": [
+       284.25,
+       200.18,
+       324.0,
+       215.29
+      ],
+      "conf": 100.0
+     },
+     "debit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "balance": {
+      "raw": "26500.00",
+      "box": [
+       478.13,
+       200.18,
+       524.0,
+       215.29
+      ],
+      "conf": 100.0
+     }
+    },
+    {
+     "label": {
+      "raw": "Fee",
+      "box": [
+       40.0,
+       234.18,
+       58.95,
+       249.29
+      ],
+      "conf": 100.0
+     },
+     "credit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "debit": {
+      "raw": "500.00",
+      "box": [
+       390.36,
+       234.18,
+       424.0,
+       249.29
+      ],
+      "conf": 100.0
+     },
+     "balance": {
+      "raw": "26000.00",
+      "box": [
+       478.13,
+       234.18,
+       524.0,
+       249.29
+      ],
+      "conf": 100.0
+     }
+    }
+   ],
+   "closing": {
+    "raw": "26000.00",
+    "box": [
+     478.13,
+     278.23,
+     524.0,
+     293.38
+    ],
+    "conf": 100.0
+   }
+  }
+ },
+ "ocr": {
+  "route": "REVIEW",
+  "issues": [
+   {
+    "code": "ROW_RESIDUAL",
+    "where": "row 2",
+    "paise": 7000
+   },
+   {
+    "code": "CLOSING_MISMATCH",
+    "where": "closing",
+    "paise": 7000
+   }
+  ],
+  "ledger": [
+   {
+    "label": "Opening",
+    "credit": 0,
+    "debit": 0,
+    "balance": 1000000,
+    "residual": null
+   },
+   {
+    "label": "Sale",
+    "credit": 1200000,
+    "debit": 0,
+    "balance": 2200000,
+    "residual": 0
+   },
+   {
+    "label": "Rent",
+    "credit": 0,
+    "debit": 357000,
+    "balance": 1850000,
+    "residual": 7000
+   },
+   {
+    "label": "Transfer to investigate",
+    "credit": 800000,
+    "debit": 0,
+    "balance": 2650000,
+    "residual": 0
+   },
+   {
+    "label": "Fee",
+    "credit": 0,
+    "debit": 50000,
+    "balance": 2600000,
+    "residual": 0
+   }
+  ],
+  "total_credits": 2000000,
+  "net_movement": 1593000,
+  "independent_source": false,
+  "extraction": {
+   "rows": [
+    {
+     "label": {
+      "raw": "Opening",
+      "box": [
+       40.5,
+       100.0,
+       81.0,
+       115.0
+      ],
+      "conf": 96.398056
+     },
+     "credit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "debit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "balance": {
+      "raw": "10000.00",
+      "box": [
+       479.5,
+       102.0,
+       523.5,
+       110.5
+      ],
+      "conf": 92.027985
+     }
+    },
+    {
+     "label": {
+      "raw": "Sale",
+      "box": [
+       40.5,
+       133.5,
+       61.5,
+       149.5
+      ],
+      "conf": 96.591263
+     },
+     "credit": {
+      "raw": "12000.00",
+      "box": [
+       279.5,
+       136.0,
+       323.5,
+       144.5
+      ],
+      "conf": 91.605255
+     },
+     "debit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "balance": {
+      "raw": "22000.00",
+      "box": [
+       478.5,
+       136.0,
+       523.5,
+       144.5
+      ],
+      "conf": 92.697021
+     }
+    },
+    {
+     "label": {
+      "raw": "Rent",
+      "box": [
+       41.0,
+       167.5,
+       63.0,
+       183.0
+      ],
+      "conf": 96.689919
+     },
+     "credit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "debit": {
+      "raw": "3570",
+      "box": [
+       400.0,
+       170.0,
+       423.5,
+       178.5
+      ],
+      "conf": 94.378525
+     },
+     "balance": {
+      "raw": "18500.00",
+      "box": [
+       479.5,
+       170.0,
+       523.5,
+       178.5
+      ],
+      "conf": 91.425926
+     }
+    },
+    {
+     "label": {
+      "raw": "Transfer to investigate",
+      "box": [
+       40.0,
+       204.0,
+       148.5,
+       214.5
+      ],
+      "conf": 95.931114
+     },
+     "credit": {
+      "raw": "8000.00",
+      "box": [
+       284.5,
+       204.0,
+       323.5,
+       212.5
+      ],
+      "conf": 95.979073
+     },
+     "debit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "balance": {
+      "raw": "26500.00",
+      "box": [
+       478.5,
+       204.0,
+       523.5,
+       212.5
+      ],
+      "conf": 92.279663
+     }
+    },
+    {
+     "label": {
+      "raw": "Fee",
+      "box": [
+       41.0,
+       238.0,
+       58.5,
+       246.5
+      ],
+      "conf": 96.821968
+     },
+     "credit": {
+      "raw": null,
+      "box": null,
+      "conf": null
+     },
+     "debit": {
+      "raw": "500.00",
+      "box": [
+       391.0,
+       238.0,
+       423.5,
+       246.5
+      ],
+      "conf": 96.62133
+     },
+     "balance": {
+      "raw": "26000.00",
+      "box": [
+       478.5,
+       238.0,
+       523.5,
+       246.5
+      ],
+      "conf": 92.37751
+     }
+    }
+   ],
+   "closing": {
+    "raw": "26000.00",
+    "box": [
+     478.5,
+     282.0,
+     523.5,
+     290.5
+    ],
+    "conf": 91.969574
+   }
+  }
+ }
+}

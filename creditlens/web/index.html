@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreditLens review</title>
+<style>
+:root{--bg:#f6f7f5;--panel:#fff;--ink:#1c2321;--mute:#5d6966;--line:#d9dedb;--accent:#0b5d57;--bad:#a8321f;--warn:#8a5a00;--ok:#1d6b3a;--badbg:#fbeae6;--warnbg:#fbf2de;--okbg:#e6f3ea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141817;--panel:#1c2220;--ink:#e8edea;--mute:#9aa7a3;--line:#323b38;--accent:#6cc5bb;--bad:#f0907c;--warn:#e2b55c;--ok:#7fcb98;--badbg:#3a211c;--warnbg:#352b17;--okbg:#1b3225;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;gap:20px;align-items:baseline;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:18px;margin:0}h2{font-size:20px;margin:0 0 4px}h3{font-size:14px;margin:22px 0 6px}
+nav button{border:0;background:none;color:var(--mute);font:inherit;padding:4px 8px;cursor:pointer;border-bottom:2px solid transparent}
+nav button[aria-current=true]{color:var(--ink);border-color:var(--accent)}
+.note{color:var(--mute);font-size:13px}
+main{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 56px)}
+#list{border-right:1px solid var(--line);padding:10px}
+#list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:7px 9px;border-radius:5px;cursor:pointer}
+#list button[aria-current=true]{background:var(--panel);box-shadow:inset 3px 0 var(--accent)}
+#view{padding:20px;min-width:0}
+.case{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:26px;align-items:start}
+.page{position:relative;background:#fff;border:1px solid var(--line)}.page img{display:block;width:100%}
+.box{position:absolute;border:2px solid #2a6fdb;background:#2a6fdb14;cursor:pointer;padding:0}
+.page .box{background:#2a6fdb14}.page .box.conflict,.page .box.unresolved{border-color:#c0391f;background:#c0391f18}.box.on{outline:3px solid #f0a500;outline-offset:2px}
+.tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.PREPARED,.BALANCED,.match,.RECONCILED{background:var(--okbg);color:var(--ok)}
+.REVIEW,.conflict,.UNEXPLAINED_DIFFERENCE,.FAILED{background:var(--badbg);color:var(--bad)}
+.unresolved,.no_read,.no_source,.IN_CLEARING,.QUEUED,.RUNNING,.input{background:var(--warnbg);color:var(--warn)}
+.first{border-left:4px solid var(--bad);background:var(--badbg);padding:10px 13px;margin:12px 0}
+.first.ok{border-color:var(--ok);background:var(--okbg)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr[data-f]{cursor:pointer}tr[data-f]:hover,tr.on{background:var(--warnbg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:10px 0;max-width:340px}dt{color:var(--mute)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+form{display:grid;gap:10px;max-width:460px}label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:7px}
+form button{font:inherit;padding:8px 14px;border:0;border-radius:5px;background:var(--accent);color:var(--bg);cursor:pointer;justify-self:start}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}ol{padding-left:20px;margin:6px 0}#msg{min-height:20px;color:var(--bad)}
+@media(max-width:820px){main,.case{grid-template-columns:minmax(0,1fr)}#list{border:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto}#list button{width:auto;white-space:nowrap}}
+</style></head><body>
+<header><h1>CreditLens</h1><nav id="nav"></nav><span class="note">Synthetic data. A prepared packet still goes to a person.</span></header>
+<main><div id="list"></div><section id="view" aria-live="polite"></section></main>
+<script>
+const STATIC=/*STATIC*/null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const inr=p=>p==null?"not available":(p<0?"-":"")+(Math.abs(p)/100).toLocaleString("en-IN",{minimumFractionDigits:2});
+const words=s=>esc(String(s).replaceAll("_"," "));
+const tag=s=>`<span class="tag ${esc(s)}">${words(s)}</span>`;
+const MONEY=f=>!["merchant","day","reference"].includes(f);
+const show=(f,v)=>v==null?"not recorded":MONEY(f)?inr(v):v;
+const token=STATIC?null:(new URLSearchParams(location.hash.slice(1)).get("token")||sessionStorage.token);
+if(!STATIC&&token){sessionStorage.token=token;history.replaceState(null,"",location.pathname)}
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{Authorization:"Bearer "+token,"Content-Type":"application/json",...opt.headers}});
+ const b=r.status==204?null:await r.json();if(!r.ok)throw Error(typeof b.detail=="string"?b.detail:"Request rejected: check the form values");return b}
+let seq=0;
+
+function caseView(c,live){const e=c.evaluation,o=c.observations,[W,H]=c.page_size,first=e.blockers[0];
+ const state=Object.fromEntries(e.checks.map(k=>[k.field,k]));
+ const fields=[...new Set([...e.checks.map(k=>k.field),...Object.keys(o)])];
+ const boxes=Object.values(o).flatMap(x=>[x,...(x.candidates||[])].filter(b=>b.box).map(b=>{const[x0,y0,x1,y1]=b.box,p=2;
+  return `<button class="box ${state[x.field]?.state||""}" data-f="${esc(x.field)}" aria-label="${esc(x.field)} source" style="left:${(x0-p)/W*100}%;top:${(y0-p)/H*100}%;width:${(x1-x0+2*p)/W*100}%;height:${(y1-y0+2*p)/H*100}%"></button>`})).join("");
+ const fixed=Object.values(o).filter(x=>x.method=="reviewer");
+ const rows=fields.map(f=>{const x=o[f],k=state[f],alt=(x?.candidates||[]).concat(x?.history||[]);
+  return `<tr data-f="${esc(f)}" tabindex="0"><td>${words(f)}</td><td class="${MONEY(f)?"num":""}">${x?.raw?esc(x.raw):k&&!x?"sum of parts":"<span class=note>no text read</span>"}${x?.method=="reviewer"?`<div class=note>entered by ${esc(x.actor)}; first read as ${c.original?.[f]?.raw?`"${esc(c.original[f].raw)}"`:"nothing"}</div>`:""}${alt.length?`<div class=note>also read: ${alt.map(a=>esc(a.raw)).join(", ")}</div>`:""}</td><td class="${MONEY(f)?"num":""}">${k?esc(show(f,k.expected)):""}</td><td>${k?tag(k.state):`<span class="note">arithmetic input</span>`}</td></tr>`}).join("");
+ const eq=Object.entries(e.equation),exp=eq.filter(([f])=>f!="total"),known=exp.every(([,t])=>t.value!=null);
+ const expected=known?exp.reduce((s,[,t])=>s-t.sign*t.value,0):null;
+ return `<h2>${words(c.name)} ${tag(e.route)}</h2>
+ <div class="first ${first||fixed.length?"":"ok"}">${first?`<b>First blocker:</b> ${esc(first.message)}`:fixed.length?`<b>Passes only with a reviewer's correction</b> to ${fixed.map(x=>words(x.field)).join(", ")}. The document itself was read differently.`:"No blockers. Every check against the order record passed."}</div>
+ <div class="case"><div class="page"><img src="${esc(c.image)}" alt="Receipt page">${boxes}</div><div>
+ <dl><dt>Field presence</dt><dd>${e.presence} / 100</dd><dt>Source agreement</dt><dd>${e.verified} / 100</dd>
+ <dt>Expected total</dt><dd>${inr(expected)}</dd><dt>Printed total</dt><dd>${inr(e.equation.total?.value)}</dd><dt>Residual</dt><dd>${inr(e.residual_paise)}</dd></dl>
+ <div class="wrap"><table><thead><tr><th>Field</th><th>Document says</th><th>Order record says</th><th>Check</th></tr></thead><tbody>${rows}</tbody></table></div>
+ ${e.blockers.length>1?`<h3>All blockers</h3><ol>${e.blockers.map(b=>`<li>${esc(b.message)}</li>`).join("")}</ol>`:""}
+ <p class="note">Policy ${esc(e.policy_id)}. Scores are policy points, not a probability or proof of authenticity. ${live?"":`<a href="${esc(c.name)}.json">Full record</a>`}</p>
+ ${live||""}</div></div>`}
+function wire(){document.querySelectorAll("[data-f]").forEach(n=>{const go=()=>{document.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));
+ document.querySelectorAll(`[data-f="${n.dataset.f}"]`).forEach(x=>x.classList.add("on"));
+ document.querySelector(`.box[data-f="${n.dataset.f}"]`)?.scrollIntoView({block:"nearest"})};
+ n.onclick=go;n.onkeydown=e=>{if(e.key=="Enter")go()}})}
+function list(items,pick,sel){$("#list").innerHTML=items.map((x,i)=>`<button data-i="${i}"><span>${words(x.name)}</span></button>`).join("");
+ document.querySelectorAll("#list button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#list button").forEach(x=>x.setAttribute("aria-current",x==b));pick(items[b.dataset.i])});
+ ($(`#list button[data-i="${sel||0}"]`)||{click(){}}).click()}
+
+function statementView(s){const n=s.native,side=(r,t)=>`<h3>${t} ${tag(r.route)}</h3><div class="wrap"><table><thead><tr><th>Label</th><th class=num>Credit</th><th class=num>Debit</th><th class=num>Balance</th><th class=num>Residual</th></tr></thead><tbody>${r.ledger.map(l=>l?`<tr><td>${esc(l.label)}</td><td class=num>${l.credit===0?"":inr(l.credit)}</td><td class=num>${l.debit===0?"":inr(l.debit)}</td><td class=num>${inr(l.balance)}</td><td class=num>${l.residual==null?"":inr(l.residual)}</td></tr>`:`<tr><td colspan=5><span class=note>expected row is empty</span></td></tr>`).join("")}</tbody></table></div>
+ <p class=note>${r.issues.length?r.issues.map(i=>words(i.code.toLowerCase())+" at "+esc(i.where)+(i.paise?" ("+inr(i.paise)+")":"")).join("; "):"No internal issue found."}</p>`;
+ return `<h2>${words(s.name)}</h2><p>Balanced means only that the printed numbers agree with each other. No independent sales or bank feed is connected.</p>
+ <dl><dt>Total credits</dt><dd>${inr(n.total_credits)}</dd><dt>Net movement</dt><dd>${inr(n.net_movement)}</dd></dl>${side(n,"PDF text")}${side(s.ocr,"OCR of a raster copy")}`}
+function cashView(){const c=STATIC.cashflow,p=STATIC.payouts;return `<h2>Reported inflow and supported sales</h2><p>One of two credits is linked to an independent sales record.</p>
+ <dl><dt>Total credits</dt><dd>${inr(c.total_credits)}</dd><dt>Supported sales</dt><dd>${inr(c.supported_sales)}</dd><dt>Confirmed non-sales</dt><dd>${inr(c.confirmed_non_sales)}</dd><dt>Unresolved</dt><dd>${inr(c.unresolved)}</dd></dl>
+ <p>Possible sales contribution: INR ${inr(c.sales_range[0])} to ${inr(c.sales_range[1])}. This is a scenario range, not a confidence interval.</p>
+ <h3>Processor payouts against bank deposits</h3><div class=wrap><table><thead><tr><th>Payout</th><th class=num>Sales</th><th class=num>Refunds</th><th class=num>Fees</th><th class=num>Chargebacks</th><th class=num>Expected</th><th class=num>Difference</th><th>Status</th></tr></thead><tbody>${p.payouts.map(x=>`<tr><td>${esc(x.payout)}</td><td class=num>${inr(x.sale)}</td><td class=num>${inr(x.refund)}</td><td class=num>${inr(x.fee)}</td><td class=num>${inr(x.chargeback)}</td><td class=num>${inr(x.expected)}</td><td class=num>${x.difference==null?"":inr(x.difference)}</td><td>${tag(x.status)}</td></tr>`).join("")}</tbody></table></div>
+ <p>In clearing: INR ${inr(p.clearing_balance)}. Deposits with no payout link: ${p.unlinked_deposits.map(d=>esc(d.id)+" (INR "+inr(d.paise)+")").join(", ")||"none"}.</p>`}
+
+async function openRun(item){const me=++seq;if(!item.run_id){$("#view").textContent="This case has no run yet.";return}
+ let r;try{r=await api("/runs/"+item.run_id)}catch(e){$("#view").textContent=e.message;return}
+ if(me!=seq)return;
+ if(r.status!="DONE"){$("#view").innerHTML=`<h2>${words(item.name)} ${tag(r.status)}</h2><p>${r.status=="FAILED"?"Processing failed ("+words(r.infrastructure_error)+"). This says nothing about the evidence itself.":"Reading the document."}</p>`;
+  if(r.status!="FAILED")setTimeout(()=>me==seq&&openRun(item),700);return}
+ const cur=r.result,o=cur.observations;
+ const past=r.history.filter(h=>h.review);
+ const form=`<h3>Record a review</h3><form id="rev"><label>Your name<input name="reviewer" required maxlength="100"></label>
+ <label>Field to correct<select name="field"><option value="">No correction</option>${Object.keys(o).map(f=>`<option>${esc(f)}</option>`).join("")}</select></label>
+ <label>What the document shows<input name="raw" maxlength="200" placeholder="Leave empty if it is not on the page"></label>
+ <label>Reason<select name="reason"><option value="OCR_ERROR">OCR error</option><option value="WRONG_LAYOUT">Wrong layout</option><option value="MISSING_PAGE">Missing page</option><option value="UNRESOLVED_CONFLICT">Unresolved conflict</option></select></label>
+ <label>Conclusion<select name="conclusion"><option value="needs_more_evidence">Needs more evidence</option><option value="discrepancy_confirmed">Discrepancy confirmed</option><option value="supported">Supported</option></select></label>
+ <label>Note<textarea name="note" rows="2" maxlength="1000"></textarea></label><button>Save review</button><div id="msg" role="alert"></div></form>
+ ${past.length?`<h3>What reviewers concluded</h3><ol>${past.map(h=>`<li><b>${esc(h.review.reviewer)}</b>: ${words(h.review.conclusion)} (${words(h.review.reason.toLowerCase())})${h.review.corrections.map(c=>`, ${words(c.field)} read as "${esc(c.raw??"not on page")}"`).join("")}${h.review.note?`<div class=note>${esc(h.review.note)}</div>`:""}</li>`).join("")}</ol>`:""}`;
+ $("#view").innerHTML=caseView({name:item.name,evaluation:cur.evaluation,observations:o,original:r.history[0].observations,page_size:r.page_size,image:r.page_url},form);wire();
+ $("#rev").onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
+  try{await api(`/runs/${item.run_id}/reviews`,{method:"POST",body:JSON.stringify({reviewer:d.reviewer,reason:d.reason,note:d.note,conclusion:d.conclusion,expected_revision:cur.revision,corrections:d.field?[{field:d.field,raw:d.raw||null}]:[]})});openRun(item)}
+  catch(e){$("#msg").textContent=e.message}}}
+
+const tabs=STATIC?{Receipts:()=>list(STATIC.receipts,c=>{$("#view").innerHTML=caseView(c);wire()}),Statements:()=>list(STATIC.statements,s=>{$("#view").innerHTML=statementView(s)}),"Cash flow":()=>{$("#list").innerHTML="";$("#view").innerHTML=cashView()}}
+ :{Cases:async()=>{if(!token){$("#view").textContent="Open the link printed by creditlens serve, which carries your access token.";return}
+  try{const cs=await api("/cases");if(!cs.length){$("#view").textContent="No cases yet. Submit one to POST /cases, or start with --seed.";return}
+   list(cs.map((c,i)=>({...c,name:"Case "+(i+1)+" "+c.id.slice(-4)})),openRun)}catch(e){$("#view").textContent=e.message}}};
+$("#nav").innerHTML=Object.keys(tabs).map(t=>`<button>${t}</button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.setAttribute("aria-current",x==b));tabs[b.textContent]()});
+$("#nav button").click();
+</script></body></html>

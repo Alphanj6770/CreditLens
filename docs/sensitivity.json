@@ -1,0 +1,605 @@
+{
+ "ocr": "tesseract v5.5.0.20241111",
+ "cells": [
+  {
+   "scale": 1,
+   "extent": "page",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 1,
+   "extent": "page",
+   "psm": 7,
+   "margin": 0,
+   "correct": 0,
+   "wrong": 0,
+   "empty": 9,
+   "reads": {
+    "clean": null,
+    "wrong_total": null,
+    "wrong_reference": null,
+    "blank_tax": null,
+    "blank_reference": null,
+    "unreadable": null,
+    "bad_sum": null,
+    "different_day": null,
+    "no_base": null
+   }
+  },
+  {
+   "scale": 2,
+   "extent": "page",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 2,
+   "extent": "page",
+   "psm": 7,
+   "margin": 0,
+   "correct": 0,
+   "wrong": 0,
+   "empty": 9,
+   "reads": {
+    "clean": null,
+    "wrong_total": null,
+    "wrong_reference": null,
+    "blank_tax": null,
+    "blank_reference": null,
+    "unreadable": null,
+    "bad_sum": null,
+    "different_day": null,
+    "no_base": null
+   }
+  },
+  {
+   "scale": 3,
+   "extent": "page",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 3,
+   "extent": "page",
+   "psm": 7,
+   "margin": 0,
+   "correct": 0,
+   "wrong": 0,
+   "empty": 9,
+   "reads": {
+    "clean": null,
+    "wrong_total": null,
+    "wrong_reference": null,
+    "blank_tax": null,
+    "blank_reference": null,
+    "unreadable": null,
+    "bad_sum": null,
+    "different_day": null,
+    "no_base": null
+   }
+  },
+  {
+   "scale": 4,
+   "extent": "page",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 4,
+   "extent": "page",
+   "psm": 7,
+   "margin": 0,
+   "correct": 0,
+   "wrong": 0,
+   "empty": 9,
+   "reads": {
+    "clean": null,
+    "wrong_total": null,
+    "wrong_reference": null,
+    "blank_tax": null,
+    "blank_reference": null,
+    "unreadable": null,
+    "bad_sum": null,
+    "different_day": null,
+    "no_base": null
+   }
+  },
+  {
+   "scale": 6,
+   "extent": "page",
+   "psm": 6,
+   "margin": 0,
+   "correct": 8,
+   "wrong": 1,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22\u00b0?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 6,
+   "extent": "page",
+   "psm": 7,
+   "margin": 0,
+   "correct": 0,
+   "wrong": 0,
+   "empty": 9,
+   "reads": {
+    "clean": null,
+    "wrong_total": null,
+    "wrong_reference": null,
+    "blank_tax": null,
+    "blank_reference": null,
+    "unreadable": null,
+    "bad_sum": null,
+    "different_day": null,
+    "no_base": null
+   }
+  },
+  {
+   "scale": 1,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 1,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 8,
+   "correct": 8,
+   "wrong": 1,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "222",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 1,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 1,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 8,
+   "correct": 8,
+   "wrong": 1,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "222",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 2,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 2,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 8,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 2,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 2,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 8,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 3,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 3,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 8,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 3,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 3,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 8,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 4,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 4,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 8,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 4,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 4,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 8,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 6,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 6,
+   "extent": "crop",
+   "psm": 6,
+   "margin": 8,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 6,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 0,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  },
+  {
+   "scale": 6,
+   "extent": "crop",
+   "psm": 7,
+   "margin": 8,
+   "correct": 9,
+   "wrong": 0,
+   "empty": 0,
+   "reads": {
+    "clean": "1180.00",
+    "wrong_total": "1780.00",
+    "wrong_reference": "1180.00",
+    "blank_tax": "1180.00",
+    "blank_reference": "1180.00",
+    "unreadable": "22?",
+    "bad_sum": "1180.00",
+    "different_day": "1180.00",
+    "no_base": "1180.00"
+   }
+  }
+ ]
+}

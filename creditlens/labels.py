@@ -57,7 +57,7 @@ def _role(text):
     key = re.sub(r"[^a-z0-9%]", "", text.lower())
     if key in _INDEX:
         return _INDEX[key], 1.0
-    if len(key) < 4:
+    if len(key) < 4 or key.upper() in DOC_WORDS:     # "INVOICE" is not "invoice no"
         return None, 0
     p = max(_INDEX, key=lambda p: SequenceMatcher(None, key, p).ratio())
     s = SequenceMatcher(None, key, p).ratio()
