@@ -51,7 +51,7 @@ Seven points of care:
 | Seconds per page, p50 / p95 | 0.55 / 1.01 | 0.55 / 1.01 | 0.65 / 1.62 |
 
 Latency was measured separately on 60 of the pages, one at a time, on a laptop that was also
-downloading files. The timings inside `results.json` come from parallel runs and are higher.
+downloading files and running other heavy software, so expect lower on an idle machine. The timings inside `results.json` come from parallel runs and are higher.
 
 Paired differences, 95% interval:
 
