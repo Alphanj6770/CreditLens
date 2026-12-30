@@ -71,7 +71,8 @@ class Reader:
         q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                bnb_4bit_compute_dtype=torch.float16)
         self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            path, quantization_config=q, device_map={"": 0}, dtype=torch.float16)
+            path, quantization_config=q, device_map={"": 0}, dtype=torch.float16,
+            use_kernels=False)      # never fetch and run optional kernels from the Hub
         self.proc = AutoProcessor.from_pretrained(path)
 
     def ask(self, img, prompt, max_new=220) -> dict:
