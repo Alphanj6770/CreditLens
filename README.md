@@ -21,10 +21,13 @@ in this repository is a payment-network rule, a fraud detector or lending advice
 | A: OCR and field presence only | 166 / 200 | **74 / 100** | 8 / 100 |
 | B: A plus matching and arithmetic | 85 / 200 | 0 / 100 | 15 / 100 |
 | C: B plus a targeted OCR retry | 93 / 200 | 0 / 100 | 7 / 100 |
+| D: vision model reads the full page, same verifier | 92 / 200 | 0 / 100 | 8 / 100 |
+| E: C plus the vision model on unreadable fields | 94 / 200 | 0 / 100 | 6 / 100 |
 
-<!-- VLM -->
-Arms D and E (a vision-language model) are implemented, but have not been run yet.
-<!-- /VLM -->
+Checking against the order did the safety work, not better reading. The vision model
+(Qwen2.5-VL-3B-Instruct, 4-bit) was no better than a cheap OCR retry: one extra good packet, which is
+within noise. It also never admitted that a field was missing. For all 38 absent fields, the
+full-page arm returned some other number from the page, and the verifier had to catch each one.
 
 One author wrote both the layouts and the reader, so treat this as a regression benchmark and not
 as an estimate of real-world accuracy. The [technical report](docs/REPORT.md) covers methods,
@@ -46,7 +49,7 @@ pytest                          # add  -m "not ocr"  if Tesseract is missing
 creditlens demo                 # rebuild receipts/ and statements/
 creditlens serve --seed         # reviewer screen and API on 127.0.0.1
 python scripts/sensitivity.py   # OCR scale, crop, segmentation and margin study
-python scripts/run_experiment.py
+python scripts/run_experiment.py  # add --vlm for arms D and E
 ```
 
 For arms D and E, install `pip install -e ".[vlm]"` on a machine with an NVIDIA GPU and add `--vlm`.

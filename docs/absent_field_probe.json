@@ -1,0 +1,270 @@
+{
+ "summary": {
+  "C": {
+   "n": 12,
+   "wrongly_prepared": 0
+  },
+  "D": {
+   "n": 12,
+   "wrongly_prepared": 0
+  },
+  "E": {
+   "n": 12,
+   "wrongly_prepared": 0
+  }
+ },
+ "rows": [
+  {
+   "order": "L4-018",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "1,973.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-018",
+   "arm": "D",
+   "items_read": "300.97",
+   "printed_total": "1,973.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-018",
+   "arm": "E",
+   "items_read": "300.97",
+   "printed_total": "1,973.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-022",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "8,800.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-022",
+   "arm": "D",
+   "items_read": "1,342.37",
+   "printed_total": "8,800.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-022",
+   "arm": "E",
+   "items_read": "1,342.37",
+   "printed_total": "8,800.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-026",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "8,003.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-026",
+   "arm": "D",
+   "items_read": "1,220.80",
+   "printed_total": "8,003.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-026",
+   "arm": "E",
+   "items_read": "1,220.80",
+   "printed_total": "8,003.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-042",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "5,097.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-042",
+   "arm": "D",
+   "items_read": "777.51",
+   "printed_total": "5,097.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-042",
+   "arm": "E",
+   "items_read": "777.51",
+   "printed_total": "5,097.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-034",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "4,907.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-034",
+   "arm": "D",
+   "items_read": "748.53",
+   "printed_total": "4,907.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-034",
+   "arm": "E",
+   "items_read": "748.53",
+   "printed_total": "4,907.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-006",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "5,951.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-006",
+   "arm": "D",
+   "items_read": "907.78",
+   "printed_total": "5,951.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-006",
+   "arm": "E",
+   "items_read": "907.78",
+   "printed_total": "5,951.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-046",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "578.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-046",
+   "arm": "D",
+   "items_read": "88.17",
+   "printed_total": "578.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-046",
+   "arm": "E",
+   "items_read": "88.17",
+   "printed_total": "578.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-030",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "7,810.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-030",
+   "arm": "D",
+   "items_read": "1,191.36",
+   "printed_total": "7,810.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-030",
+   "arm": "E",
+   "items_read": "1,191.36",
+   "printed_total": "7,810.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-038",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "3,588.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-038",
+   "arm": "D",
+   "items_read": "547.32",
+   "printed_total": "3,588.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-038",
+   "arm": "E",
+   "items_read": "547.32",
+   "printed_total": "3,588.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-002",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "1,724.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-002",
+   "arm": "D",
+   "items_read": "262.98",
+   "printed_total": "1,724.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-002",
+   "arm": "E",
+   "items_read": "262.98",
+   "printed_total": "1,724.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-014",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "4,955.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-014",
+   "arm": "D",
+   "items_read": "755.85",
+   "printed_total": "4,955.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-014",
+   "arm": "E",
+   "items_read": "755.85",
+   "printed_total": "4,955.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-010",
+   "arm": "C",
+   "items_read": null,
+   "printed_total": "86,802.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-010",
+   "arm": "D",
+   "items_read": "13,240.98",
+   "printed_total": "86,802.00",
+   "wrongly_prepared": false
+  },
+  {
+   "order": "L4-010",
+   "arm": "E",
+   "items_read": "13,240.98",
+   "printed_total": "86,802.00",
+   "wrongly_prepared": false
+  }
+ ]
+}

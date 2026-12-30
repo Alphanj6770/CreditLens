@@ -1,6 +1,6 @@
 # CreditLens technical report
 
-30 December 2026. Synthetic data only.
+31 December 2026. Synthetic data only.
 
 ## Question
 
@@ -51,7 +51,8 @@ Seven points of care:
 | Seconds per page, p50 / p95 | 0.55 / 1.01 | 0.55 / 1.01 | 0.65 / 1.62 |
 
 Latency was measured separately on 60 of the pages, one at a time, on a laptop that was also
-downloading files and running other heavy software, so expect lower on an idle machine. The timings inside `results.json` come from parallel runs and are higher.
+downloading files and running other heavy software, so expect lower on an idle machine. The OCR
+timings inside `results.json` come from parallel runs and are higher.
 
 Paired differences, 95% interval:
 
@@ -85,12 +86,58 @@ The same pattern holds in every family (prepared / unsupported prepared / good p
 | L5 | validation | 158 / 73 / 15 | 81 / 0 / 19 | 86 / 0 / 14 |
 | L6 | sealed | 166 / 74 / 8 | 85 / 0 / 15 | 93 / 0 / 7 |
 
-<!-- VLM -->
 ## Vision-language arms
 
-Arms D (full-page Qwen2.5-VL-3B-Instruct) and E (arm C, then the model on fields that are still
-unreadable) are implemented but have not been run. No claim is made about them.
-<!-- /VLM -->
+Qwen2.5-VL-3B-Instruct, 4-bit, greedy decoding, on a 6 GB RTX 3050 laptop GPU. The prompt was
+committed before any output was seen and was not tuned. It never contains the order record.
+
+| | C: OCR and retry | D: full-page model | E: C, then model on unreadable fields |
+|---|---|---|---|
+| Coverage | 93/200 | 92/200 | 94/200 |
+| Unsupported and prepared | 0/100 | 0/100 | 0/100 |
+| Good packets sent to review | 7/100 | 8/100 | 6/100 |
+| Visible fields read exactly | 98.2% | 99.1% | 99.3% |
+| Visible fields confidently wrong | 4/1,362 | 12/1,362 | 5/1,362 |
+| **Absent fields reported as absent** | **38/38** | **0/38** | **13/38** |
+
+| Comparison | Escape rate | Good packets sent to review |
+|---|---|---|
+| D minus C | 0 | +1 point (-6 to +9) |
+| E minus C | 0 | -1 point (-3 to 0) |
+
+D took 5.8 seconds per page at the median and 10.2 at p95. E called the model 59 times across 44
+packets, about 1.9 seconds per call.
+
+**The model does not earn its place here.** At a matched 85 prepared packets, B, C, D and E all have
+zero errors. E gains one packet over C, and that interval includes zero. By the plan's own stop
+condition, OCR with retry is the simpler choice.
+
+**Reading accuracy hides the real problem.** D reads visible fields better than OCR, but when a field
+was not on the page it always answered anyway, although the prompt says to return null:
+
+| Missing field | What D returned | What stopped it |
+|---|---|---|
+| Order reference (13) | The payment reference, every time | Conflict with the order |
+| Total (13) | The "0.00" balance due, every time | Conflict with the order |
+| Base amount (12) | The printed total (9), a number not on the page (3) | The sum did not work |
+
+D's other 12 errors were all one mistake: a minus sign added to a positive round-off. The prompt asks
+for the round-off "with its sign", which may encourage it. Models that fail this way look excellent
+if only visible fields are scored.
+
+**Was the zero escape rate luck?** Partly. Each substitute happened to clash with something. A
+substitute equal to the right-hand side of an equation would not. L4 has the weakest check (item total
+equals total), so after seeing these results we probed all 12 L4 receipts with a missing item total,
+expecting the model to copy the total. **It did not:** it never copied the total, and nothing was
+wrongly prepared. The gap remains possible in principle, and 12 cases cannot rule it out. This probe
+was exploratory. Data: [absent_field_probe.json](absent_field_probe.json).
+
+On the validation layout, a spot check of eight pages showed another substitution: D often gave the
+bill number as the order reference.
+
+Not done: model bounding boxes were not requested, so grounding was not measured. The code instead
+records which crop E read.
+
 
 ## Failures reviewed
 
